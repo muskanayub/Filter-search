@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Search Filter</title>
-<!-- <link rel="stylesheet" href="style.css"> -->
- <style>
+
+<title>Smart Product Search</title>
+
+<style>
+
 *{
 margin:0;
 padding:0;
@@ -14,149 +16,201 @@ font-family:Segoe UI, sans-serif;
 }
 
 body{
-height:100vh;
+background-image: url("https://images.pexels.com/photos/6489465/pexels-photo-6489465.jpeg");
 display:flex;
-justify-content:center;
+flex-direction:column;
 align-items:center;
-background-image: url("https://images.pexels.com/photos/4856566/pexels-photo-4856566.jpeg");
-background-size:cover;
-background-position:center;
-background-repeat:no-repeat;
+padding:40px;
 }
 
-.container{
-background:white;
-padding:30px;
-border-radius:15px;
-width:350px;
-box-shadow:0 15px 35px rgba(0,0,0,0.3);
-text-align:center;
-transition:transform 0.3s ease;
-}
+/* TITLE */
 
-.container:hover{
-transform:scale(1.03);
-}
-
-h2{
+h1{
 margin-bottom:20px;
-color:#333;
-letter-spacing:1px;
+}
+
+/* SEARCH BAR */
+
+.search-container{
+position:relative;
+width:420px;
 }
 
 #searchInput{
 width:100%;
 padding:12px;
-border-radius:25px;
-border:2px solid #ddd;
-font-size:16px;
-outline:none;
-transition:all 0.3s ease;
-}
-
-#searchInput:focus{
-border-color:#2575fc;
-box-shadow:0 0 10px rgba(37,117,252,0.4);
-}
-
-ul{
-list-style:none;
-margin-top:20px;
-padding:0;
-max-height:250px;
-overflow-y:auto;
-}
-
-li{
-padding:12px;
-margin:6px 0;
-background:#f7f9ff;
 border-radius:8px;
-transition:all 0.3s ease;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+#clearBtn{
+position:absolute;
+right:10px;
+top:10px;
 cursor:pointer;
-}
-
-li:hover{
-background:#2575fc;
-color:white;
-transform:translateX(8px);
-box-shadow:0 5px 15px rgba(0,0,0,0.2);
-}
-
-#noResults{
+font-size:18px;
 display:none;
-margin-top:15px;
-color:red;
-font-weight:bold;
-animation:fade 0.5s ease;
 }
 
-@keyframes fade{
-from{opacity:0;}
-to{opacity:1;}
+/* RESULT TEXT */
+
+#resultCount{
+margin:15px;
+font-weight:500;
 }
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:20px;
+width:720px;
+max-width:95%;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* IMAGE */
+
+.card img{
+width:100%;
+height:130px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+/* HIGHLIGHT */
+
+.highlight{
+background:yellow;
+padding:2px;
+}
+
 </style>
- 
-
 </head>
 
 <body>
 
-<div class="container">
+<h1>🔍 Smart Product Search</h1>
 
-<h2>🔍 Live Search Filter</h2>
+<div class="search-container">
+<input type="text" id="searchInput" placeholder="Search fruits...">
+<span id="clearBtn">❌</span>
+</div>
 
-<input type="text" id="searchInput" placeholder="Type to search...">
+<p id="resultCount"></p>
 
-<ul id="itemList">
+<div class="grid" id="productGrid">
 
-<li>Apple</li>
-<li>Banana</li>
-<li>Mango</li>
-<li>Orange</li>
-<li>Pineapple</li>
-<li>Strawberry</li>
-<li>Grapes</li>
-<li>Watermelon</li>
-<li>Kiwi</li>
-<li>Blueberry</li>
+<div class="card">
+<img src="https://images.pexels.com/photos/2343169/pexels-photo-2343169.jpeg">
+<h3>Apple</h3>
+</div>
 
-</ul>
+<div class="card">
+<img src="https://images.pexels.com/photos/47305/bananas-banana-shrub-fruits-yellow-47305.jpeg">
+<h3>Banana</h3>
+</div>
 
-<p id="noResults">No results found</p>
+<div class="card">
+<img src="https://images.pexels.com/photos/918643/pexels-photo-918643.jpeg">
+<h3>Mango</h3>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/5689624/pexels-photo-5689624.jpeg">
+<h3>Orange</h3>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/7194789/pexels-photo-7194789.jpeg">
+<h3>Pineapple</h3>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/46174/strawberries-berries-fruit-freshness-46174.jpeg">
+<h3>Strawberry</h3>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/7255620/pexels-photo-7255620.jpeg">
+<h3>Kiwi</h3>
+</div>
+
+<div class="card">
+<img src="https://images.pexels.com/photos/708777/pexels-photo-708777.jpeg">
+<h3>Grapes</h3>
+</div>
 
 </div>
 
-<!-- <script src="script.js"></script> -->
- <script>
-const searchInput = document.getElementById("searchInput");
-const items = document.querySelectorAll("#itemList li");
-const noResults = document.getElementById("noResults");
+<script>
 
-searchInput.addEventListener("input", function(){
+const searchInput=document.getElementById("searchInput");
+const cards=document.querySelectorAll(".card");
+const clearBtn=document.getElementById("clearBtn");
+const resultCount=document.getElementById("resultCount");
 
-let filter = searchInput.value.toLowerCase();
-let found = false;
+searchInput.addEventListener("input",function(){
 
-items.forEach(item => {
+let value=searchInput.value.toLowerCase();
+let visible=0;
 
-let text = item.textContent.toLowerCase();
+cards.forEach(card=>{
 
-if(text.includes(filter)){
-item.style.display = "block";
-item.style.fontWeight = "bold";
-found = true;
-}
-else{
-item.style.display = "none";
+let title=card.querySelector("h3");
+let text=title.textContent.toLowerCase();
+
+if(text.includes(value)){
+
+card.style.display="block";
+visible++;
+
+let regex=new RegExp(`(${value})`,"gi");
+title.innerHTML=title.textContent.replace(regex,'<span class="highlight">$1</span>');
+
+}else{
+
+card.style.display="none";
+title.innerHTML=title.textContent;
+
 }
 
 });
 
-noResults.style.display = found ? "none" : "block";
+resultCount.textContent="Results found: "+visible;
+
+clearBtn.style.display=value?"block":"none";
 
 });
- </script>
+
+clearBtn.onclick=function(){
+
+searchInput.value="";
+cards.forEach(card=>card.style.display="block");
+resultCount.textContent="Results found: "+cards.length;
+clearBtn.style.display="none";
+
+};
+
+</script>
 
 </body>
 </html>
